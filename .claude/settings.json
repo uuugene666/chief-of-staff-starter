@@ -1,0 +1,26 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(ls:*)",
+      "Bash(find:*)",
+      "Bash(grep:*)",
+      "Bash(git status)",
+      "Bash(git log:*)",
+      "Bash(git diff:*)"
+    ]
+  },
+  "hooks": {
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "INPUT=$(cat); SESSION_ID=$(echo \"$INPUT\" | jq -r '.session_id // \"unknown\"'); SENTINEL=\"/tmp/cos-reflect-light-${SESSION_ID}\"; if [ -f \"$SENTINEL\" ]; then exit 0; fi; touch \"$SENTINEL\"; echo '{\"decision\":\"block\",\"reason\":\"Session-wrap protocol: run reflect light now to capture this session feedback signals to learnings/*.md ## Signal Log per skills/reflect.md light mode spec. After completing reflect light, you may stop normally. (Auto-fired Stop hook — runs once per session.)\"}'",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  },
+  "_comment": "Add read permissions for your planning surface paths after onboarding, e.g. Read(//path/to/your/notes/**). The Stop hook auto-runs `reflect light` once per session to capture feedback signals; remove the hooks block if you don't want it."
+}
